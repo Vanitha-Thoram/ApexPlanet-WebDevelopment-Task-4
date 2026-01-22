@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sofia Cafes – Full Project</title>
+
+<style>
+/* ---------- GLOBAL ---------- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f8f5f2;
+}
+
+/* ---------- HEADER ---------- */
+header {
+    background-color: #6f4e37;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ---------- NAVBAR ---------- */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    background-color: #d2b48c;
+    padding: 10px;
+}
+
+nav a {
+    margin: 8px 15px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #4b2e1e;
+}
+
+/* ---------- GRID ---------- */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* ---------- CARD ---------- */
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 6px rgba(0,0,0,0.1);
+}
+
+/* ---------- BUTTON ---------- */
+button {
+    background-color: #6f4e37;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #5a3c28;
+}
+
+/* ---------- PRODUCTS ---------- */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+    gap: 10px;
+}
+
+.product {
+    background: #fff3cd;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    background-color: #4b2e1e;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:600px){
+    header h1 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>☕ Sofia Cafes</h1>
+    <p>Full Project – Task 1 to Task 4</p>
+</header>
+
+<nav>
+    <a href="#profile">Profile</a>
+    <a href="#notes">Notes</a>
+    <a href="#products">Products</a>
+</nav>
+
+<div class="container">
+
+<!-- INTERACTIVE PROFILE -->
+<div class="card" id="profile">
+    <h2>👤 Cafe Profile</h2>
+    <p id="profileText">Click the button to view cafe details</p>
+    <button onclick="showProfile()">View Profile</button>
+</div>
+
+<!-- NOTES APP (localStorage) -->
+<div class="card" id="notes">
+    <h2>📝 Cafe Notes</h2>
+    <input type="text" id="noteInput" placeholder="Write a note">
+    <br><br>
+    <button onclick="saveNote()">Save Note</button>
+    <p id="savedNote"></p>
+</div>
+
+<!-- PRODUCT LIST -->
+<div class="card" id="products">
+    <h2>🛒 Cafe Products</h2>
+
+    <label>Filter:</label>
+    <select onchange="filterProducts(this.value)">
+        <option value="all">All</option>
+        <option value="coffee">Coffee</option>
+        <option value="snack">Snacks</option>
+    </select>
+
+    <label>Sort:</label>
+    <select onchange="sortProducts(this.value)">
+        <option value="default">Default</option>
+        <option value="price">Price</option>
+    </select>
+
+    <div class="products" id="productList"></div>
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 Sofia Cafes | Full Project Implementation</p>
+</footer>
+
+<script>
+/* ---------- PROFILE ---------- */
+function showProfile() {
+    document.getElementById("profileText").textContent =
+        "Sofia Cafes | Premium Coffee | Open 9 AM – 10 PM | Since 2020";
+}
+
+/* ---------- NOTES WITH localStorage ---------- */
+function saveNote() {
+    let note = document.getElementById("noteInput").value;
+    if (note !== "") {
+        localStorage.setItem("cafeNote", note);
+        document.getElementById("savedNote").textContent =
+            "Saved Note: " + note;
+    }
+}
+
+window.onload = function() {
+    let saved = localStorage.getItem("cafeNote");
+    if (saved) {
+        document.getElementById("savedNote").textContent =
+            "Saved Note: " + saved;
+    }
+};
+
+/* ---------- PRODUCTS ---------- */
+let products = [
+    { name: "Espresso", category: "coffee", price: 80 },
+    { name: "Cappuccino", category: "coffee", price: 120 },
+    { name: "Cold Coffee", category: "coffee", price: 150 },
+    { name: "Sandwich", category: "snack", price: 100 },
+    { name: "Cake", category: "snack", price: 90 }
+];
+
+function displayProducts(items) {
+    let box = document.getElementById("productList");
+    box.innerHTML = "";
+    items.forEach(p => {
+        let div = document.createElement("div");
+        div.className = "product";
+        div.innerHTML = `<b>${p.name}</b><br>₹${p.price}`;
+        box.appendChild(div);
+    });
+}
+
+function filterProducts(category) {
+    if (category === "all") {
+        displayProducts(products);
+    } else {
+        displayProducts(products.filter(p => p.category === category));
+    }
+}
+
+function sortProducts(type) {
+    let sorted = [...products];
+    if (type === "price") {
+        sorted.sort((a,b) => a.price - b.price);
+    }
+    displayProducts(sorted);
+}
+
+displayProducts(products);
+</script>
+
+</body>
+</html>
